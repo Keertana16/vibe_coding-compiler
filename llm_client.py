@@ -135,7 +135,16 @@ def call_structured(
     )
 
     latency = time.time() - start
-    content = completion.choices[0].message.content
+    content = completion.choices[0].message.content.strip()
+    
+    # Strip markdown backticks
+    if content.startswith("```json"):
+        content = content[7:]
+    elif content.startswith("```"):
+        content = content[3:]
+    if content.endswith("```"):
+        content = content[:-3]
+    content = content.strip()
 
     try:
         data = json.loads(content)
@@ -180,12 +189,21 @@ def call_structured_raw_json(
     )
 
     latency = time.time() - start
-    content = completion.choices[0].message.content
+    content = completion.choices[0].message.content.strip()
+
+    # Strip markdown backticks
+    if content.startswith("```json"):
+        content = content[7:]
+    elif content.startswith("```"):
+        content = content[3:]
+    if content.endswith("```"):
+        content = content[:-3]
+    content = content.strip()
 
     try:
         parsed = json.loads(content)
     except json.JSONDecodeError as e:
-        raise ValueError(f"invalid_json: model returned malformed JSON: {e}")
+        raise ValueError(f"invalid_json: model returned malformed JSON: {e}\nRaw: {content[:500]}")
 
     telemetry = {
         "model": model,
