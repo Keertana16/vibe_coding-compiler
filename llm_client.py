@@ -32,8 +32,8 @@ def get_client():
 
 client = get_client()
 
-MODEL_CHEAP = "meta-llama/llama-3.3-70b-instruct"
-MODEL_STRONG = "meta-llama/llama-3.3-70b-instruct"
+MODEL_CHEAP = "google/gemini-2.5-flash"
+MODEL_STRONG = "google/gemini-2.5-flash"
 
 
 class LLMCallResult(BaseModel):
