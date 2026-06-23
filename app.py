@@ -679,6 +679,7 @@ const STAGES = [
   'Schema generation',
   'Validation',
   'Repair',
+  'Generating High-Fidelity UI',
   'Runtime smoke test'
 ];
 let _progressTimer = null;
@@ -692,10 +693,10 @@ function startProgress(){
   ).join('');
   $('pipeline-progress').style.display = 'block';
   updateProgress(0);
-  // Auto-advance every ~5 seconds (pipeline takes 25-45 s real time)
+  // Auto-advance every ~9 seconds (pipeline takes 60-90 s real time now due to LLM UI coding)
   _progressTimer = setInterval(()=>{
     if(_stageIdx < STAGES.length - 1) advanceStage();
-  }, 5200);
+  }, 9000);
 }
 
 function advanceStage(){

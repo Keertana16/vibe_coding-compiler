@@ -20,14 +20,17 @@ from openai import OpenAI
 
 T = TypeVar("T", bound=BaseModel)
 
-client = OpenAI(
-    api_key=os.environ.get("OPENROUTER_API_KEY"),
-    base_url="https://openrouter.ai/api/v1",
-    default_headers={
-        "HTTP-Referer": "http://localhost:8000",
-        "X-Title": "nl2app AI Compiler",
-    }
-)
+def get_client():
+    return OpenAI(
+        api_key=os.environ.get("OPENROUTER_API_KEY", "missing_openrouter_key"),
+        base_url="https://openrouter.ai/api/v1",
+        default_headers={
+            "HTTP-Referer": "http://localhost:8000",
+            "X-Title": "nl2app AI Compiler",
+        }
+    )
+
+client = get_client()
 
 MODEL_CHEAP = "meta-llama/llama-3.3-70b-instruct"
 MODEL_STRONG = "meta-llama/llama-3.3-70b-instruct"
